@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suxrob Shamanov logosi</title>
+<style>
+@font-face{font-family:Unb;font-weight:800;src:url(unbounded-latin-800.woff2) format("woff2")}
+@font-face{font-family:Man;font-weight:500;src:url(manrope-latin-500.woff2) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050f13;overflow:hidden;color:#f7feff;font:500 17px/1.5 Man,system-ui,sans-serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+canvas,#ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cap{position:absolute;pointer-events:none;left:6vw;bottom:8vh;width:min(52vw,860px);z-index:3}
+#cap.side{bottom:auto;top:50%;transform:translateY(-50%);width:min(42vw,680px)}
+#cap h1{font:800 clamp(28px,4.1vw,76px)/1.08 Unb,sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+#cap p{font-size:clamp(16px,1.45vw,27px);line-height:1.45;margin:1.1em 0 0;color:#d2ecf0;max-width:34em}
+#cap .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em 0 .16em;margin-bottom:-.16em}
+#cap .w>i{display:inline-block;font-style:normal;will-change:transform}
+#cap::before{content:'';position:absolute;inset:-22vh -14vw -16vh -10vw;background:radial-gradient(closest-side,#020b0ed9,#020b0e00);z-index:-1}
+#ov{z-index:2;pointer-events:none}
+#cap{transition:translate .4s}#stage:has(#ui.on) #cap{translate:0 -54px}
+#ui{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:22px 24px;display:flex;gap:10px;align-items:center;opacity:0;transition:opacity .4s;background:linear-gradient(#0000,#0007)}
+#ui.on,#ui:focus-within{opacity:1}
+button{font:500 15px Man,sans-serif;color:#f7feff;background:#0b2a32cc;border:1px solid #ffffff2e;border-radius:99px;height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:#0f4a56}button:focus-visible,input:focus-visible{outline:2px solid #72ecfc;outline-offset:2px}
+#seek{flex:1;accent-color:#72ecfc;height:44px;min-width:40px}
+#load{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#050f13;transition:opacity .8s}
+@media (max-aspect-ratio:1/1){#cap,#cap.side{left:6vw;right:6vw;width:auto;top:auto;bottom:13vh;transform:none}#cap h1{font-size:clamp(26px,7.6vw,54px)}#cap p{font-size:clamp(15px,3.9vw,24px)}#ui{flex-wrap:wrap}}
+.rec #ui,.rec #load{display:none}
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas><svg id="ov"></svg><div id="cap"></div>
+<div id="ui"><button id="play">Pauza</button><button id="snd">Ovozni yoqish</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Vaqt"><button id="full">To'liq ekran</button></div>
+<div id="load">Yuklanmoqda</div></div>
+<audio id="au" src="musiqa.mp3" preload="auto"></audio>
+<script src="film.min.js"></script>
+</body></html>
