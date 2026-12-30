@@ -126,21 +126,10 @@
   }
   body.has-hover .cursor-glow{ opacity:1; }
 
-  /* preloader */
-  .preloader{
-    position:fixed; inset:0; z-index:999; background:var(--ink-950);
-    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px;
-    transition:opacity .6s var(--ease), visibility .6s var(--ease);
-  }
-  .preloader.hide{ opacity:0; visibility:hidden; }
-  .preloader-mark{
-    font-family:'Unbounded'; font-size:1.4rem; letter-spacing:.02em; color:var(--paper);
-    opacity:0; animation:markIn .5s var(--ease) .1s forwards;
-  }
-  @keyframes markIn{ to{ opacity:1; } }
-  .preloader-bar{ width:160px; height:2px; background:var(--ink-800); overflow:hidden; border-radius:2px; }
-  .preloader-bar span{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--teal-700),var(--teal-soft)); animation:loadbar 1.1s var(--ease) forwards; }
-  @keyframes loadbar{ to{ width:100%; } }
+  /* ochilish */
+  #intro{ position:fixed; inset:0; z-index:999; overflow:hidden; } html:not(.intro-on) #intro:empty{ display:none; } .intro-on #intro:empty{ background:#0c2a33; }
+  #intro svg{ position:absolute; inset:0; display:block; }
+  .intro-on .hero-name .line span{ animation-play-state:paused; }
 
   /* layout helpers */
   .wrap{ max-width:var(--maxw); margin:0 auto; padding-left:var(--edge); padding-right:var(--edge); }
@@ -682,10 +671,7 @@
 <div class="grain"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
-<div class="preloader" id="preloader">
-  <div class="preloader-mark">SUXROB SHAMANOV</div>
-  <div class="preloader-bar"><span></span></div>
-</div>
+<script>(function(){ var ok = !location.hash && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); try{ if(sessionStorage.getItem('intro') === '1') ok = false; sessionStorage.setItem('intro','1'); }catch(e){} if(ok) document.documentElement.classList.add('intro-on'); })();</script><div id="intro" aria-hidden="true"></div>
 
 <header class="site-nav" id="siteNav">
   <a href="#top" class="nav-mark">SUXROB<span>.</span>SHAMANOV</a>
@@ -899,16 +885,35 @@
 
   function img(file){ return IMG[file] || ''; }
 
-  /* ---------- preloader ---------- */
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      var p = document.getElementById('preloader');
-      if(p){ p.classList.add('hide'); }
-    }, reduceMotion ? 0 : 700);
-  });
-
   /* ---------- hero photo ---------- */
   document.getElementById('heroPhoto').src = DATA.hero_img;
+
+  /* ---------- ochilish ---------- */
+  (function(){
+    var el = document.getElementById('intro'), root = document.documentElement, t0 = 0;
+    function show(){ root.classList.remove('intro-on'); }
+    function end(){ if(!el) return; el.remove(); el = null; show(); }
+    var W = innerWidth, H = innerHeight, D, draw, m = W < 720;
+    if(!root.classList.contains('intro-on')){ el.remove(); el = null; return; }
+    function P(t,a,d){ var x = (t-a)/d; return x < 0 ? 0 : x > 1 ? 1 : x; } function out(x){ return 1 - Math.pow(1-x,4); } function io(x){ return x < .5 ? 8*x*x*x*x : 1 - Math.pow(-2*x+2,4)/2; } function mix(a,b,k){ return a + (b-a)*k; }
+      var N2 = 'http://www.w3.org/2000/svg', sv2 = document.createElementNS(N2,'svg'); sv2.setAttribute('width',W); sv2.setAttribute('height',H); el.appendChild(sv2);
+      function mk2(n,a,p){ var e = document.createElementNS(N2,n); for(var k in a) e.setAttribute(k,a[k]); (p||sv2).appendChild(e); return e; }
+      function hole(x,y,w,h){ return 'M0 0H' + W + 'V' + H + 'H0ZM' + x + ' ' + y + 'V' + (y+h) + 'H' + (x+w) + 'V' + y + 'Z'; }
+        D = 2550; var cv5 = mk2('path',{fill:'#0c2a33','fill-rule':'evenodd'}), dots = mk2('g',{fill:'#62c3cd','fill-opacity':.38}), st = m ? 32 : 40; for(var yy = st/2; yy < H; yy += st) for(var xx = st/2; xx < W; xx += st) mk2('circle',{cx:xx,cy:yy,r:1.1},dots);
+        var dc = mk2('clipPath',{id:'inD'}), dp = mk2('path',{'clip-rule':'evenodd'},dc); dots.setAttribute('clip-path','url(#inD)'); var fr = mk2('rect',{fill:'none',stroke:'#25edfd','stroke-width':2}), hs = [0,1,2,3,4,5,6,7].map(function(){ return mk2('rect',{width:10,height:10,fill:'#f7feff',stroke:'#25edfd','stroke-width':2}); }), tg = mk2('g',{}), tb = mk2('rect',{rx:6,height:28,fill:'#25edfd'},tg), tx = mk2('text',{x:11,y:19,fill:'#06282d'},tg); tx.style.cssText = "font:500 14px 'IBM Plex Mono',monospace";
+        var cur = mk2('g',{}); mk2('path',{d:'M0 0V25L6.4 19 10.6 28.6 15 26.6 10.9 17.4H19.6Z',fill:'#f7feff',stroke:'#06282d','stroke-width':1.5,'stroke-linejoin':'round'},cur); var pk = mk2('circle',{r:0,fill:'none',stroke:'#25edfd','stroke-width':2});
+        var ax = W*(m?.14:.27), ay = H*(m?.24:.24), bx = W*(m?.84:.73), by = H*(m?.72:.78);
+        draw = function(t){ var c0 = io(P(t,60,480)), k = io(P(t,620,820)), z = io(P(t,1620,850)), x0 = mix(ax,-14,z), y0 = mix(ay,-14,z), x1 = mix(mix(ax,bx,k),W+14,z), y1 = mix(mix(ay,by,k),H+14,z), on = t > 600, w = Math.max(0,x1-x0), h = Math.max(0,y1-y0);
+          var d = on ? hole(x0,y0,w,h) : 'M0 0H' + W + 'V' + H + 'H0Z'; cv5.setAttribute('d',d); dp.setAttribute('d',d); dots.style.opacity = P(t,0,350); fr.setAttribute('x',x0); fr.setAttribute('y',y0); fr.setAttribute('width',w); fr.setAttribute('height',h); fr.style.opacity = on ? 1 : 0;
+          [[0,0],[.5,0],[1,0],[1,.5],[1,1],[.5,1],[0,1],[0,.5]].forEach(function(q2,i2){ hs[i2].setAttribute('x',x0+w*q2[0]-5); hs[i2].setAttribute('y',y0+h*q2[1]-5); hs[i2].style.opacity = on && (i2%2 === 0 || w > 90) ? 1 : 0; });
+          var lb = Math.round(w) + ' × ' + Math.round(h); tx.textContent = lb; tb.setAttribute('width',lb.length*8.45+22); tg.setAttribute('transform','translate(' + (x0+w/2-(lb.length*8.45+22)/2) + ' ' + (y1+14) + ')'); tg.style.opacity = on ? P(t,660,140)*(1-P(t,1620,200)) : 0;
+          cur.setAttribute('transform','translate(' + (on ? mix(ax,bx,k) : mix(W*.62,ax,c0)) + ' ' + (on ? mix(ay,by,k) : mix(H*.92,ay,c0)) + ') scale(' + (m ? 1.15 : 1.6) + ')'); cur.style.opacity = P(t,40,180)*(1-P(t,1640,260)); var pr = P(t,540,420); pk.setAttribute('cx',ax); pk.setAttribute('cy',ay); pk.setAttribute('r',4+26*out(pr)); pk.style.opacity = t > 540 ? 1-pr : 0; if(t > 300) show(); };
+    draw(0);
+    function tick(n){ if(!el) return; if(!t0) t0 = n; var t = n - t0; draw(t); if(t >= D) end(); else requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+    el.addEventListener('click', end); document.addEventListener('keydown', end, {once:true}); window.addEventListener('wheel', end, {once:true, passive:true}); setTimeout(end, 5000);
+  })();
+
 
   /* ---------- nav scroll state ---------- */
   var nav = document.getElementById('siteNav');
